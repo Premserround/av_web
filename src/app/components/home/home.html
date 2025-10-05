@@ -1,19 +1,27 @@
-    <app-header></app-header>
+<app-header></app-header>
 
-    <div class="home-container">
+<div class="home-container">
 
-    <!-- Admin -->
-    <mat-card *ngIf="user?.role === 'admin'" class="home-card">
-        <h2>สวัสดี, Admin {{ user.username }}!</h2>
-        <p>Email: {{ user.email }}</p>
-        <p>คุณสามารถจัดการระบบทั้งหมดได้</p>
-    </mat-card>
+  <!-- Admin -->
+  <mat-card *ngIf="user?.role === 'admin'" class="home-card">
+      <h2>สวัสดี, Admin {{ user.username }}!</h2>
 
-    <!-- User ปกติ -->
-    <mat-card *ngIf="user?.role === 'user'" class="home-card">
-        <h2>สวัสดี, {{ user.username }}!</h2>
-        <p>Email: {{ user.email }}</p>
-        <p>นี่คือหน้าของผู้ใช้ทั่วไป</p>
-    </mat-card>
+      <img [src]="profileImage" alt="Profile Image"
+           width="150" height="150" style="border-radius:50%; object-fit:cover;" />
 
-    </div>
+      <p>Email: {{ user.email }}</p>
+      <p>คุณสามารถจัดการระบบทั้งหมดได้</p>
+  </mat-card>
+
+  <!-- User ปกติ -->
+  <mat-card *ngIf="user?.role === 'user'" class="home-card">
+      <h2>สวัสดี, {{ user.username }}!</h2>
+
+      <img [src]="profileImage" alt="Profile Image"
+           width="150" height="150" style="border-radius:50%; object-fit:cover;" />
+
+      <p>Email: {{ user.email }}</p>
+      <p>นี่คือหน้าของผู้ใช้ทั่วไป</p>
+  </mat-card>
+
+</div>

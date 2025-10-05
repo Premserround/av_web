@@ -4,6 +4,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { Router } from '@angular/router';
+import { Constants } from '../../config/constants';
 
 @Component({
   selector: 'app-register',
@@ -24,6 +26,7 @@ export class Register {
   previewUrl: string | ArrayBuffer | null = null;
   selectedFile: File | null = null;
 
+  constructor(private router: Router, private constants: Constants) { }
   onFileSelected(event: Event) {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (file) {
@@ -51,7 +54,7 @@ export class Register {
     }
 
     try {
-      const res = await fetch("http://localhost:3000/api/register", {
+      const res = await fetch(`${this.constants.API_ENDPOINT}/api/register`, {
         method: "POST",
         body: formData
       });

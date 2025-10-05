@@ -5,6 +5,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { RouterModule } from '@angular/router';
+import { Constants } from '../../config/constants';
 
 @Component({
   selector: 'app-login',
@@ -16,6 +17,8 @@ import { RouterModule } from '@angular/router';
 export class Login {
   message = '';
   messageColor = 'red';
+  
+  constructor( private constants: Constants) { }
 
   async onSubmit(event: Event) {
     event.preventDefault();
@@ -24,7 +27,7 @@ export class Login {
     const password = (document.getElementById('password') as HTMLInputElement).value;
 
     try {
-      const res = await fetch('http://localhost:3000/api/login', {
+      const res = await fetch(`${this.constants.API_ENDPOINT}/api/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
