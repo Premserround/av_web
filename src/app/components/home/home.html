@@ -1,0 +1,19 @@
+    <app-header></app-header>
+
+    <div class="home-container">
+
+    <!-- Admin -->
+    <mat-card *ngIf="user?.role === 'admin'" class="home-card">
+        <h2>สวัสดี, Admin {{ user.username }}!</h2>
+        <p>Email: {{ user.email }}</p>
+        <p>คุณสามารถจัดการระบบทั้งหมดได้</p>
+    </mat-card>
+
+    <!-- User ปกติ -->
+    <mat-card *ngIf="user?.role === 'user'" class="home-card">
+        <h2>สวัสดี, {{ user.username }}!</h2>
+        <p>Email: {{ user.email }}</p>
+        <p>นี่คือหน้าของผู้ใช้ทั่วไป</p>
+    </mat-card>
+
+    </div>

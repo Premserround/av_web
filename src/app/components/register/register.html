@@ -1,0 +1,37 @@
+<mat-card>
+  <h2>สมัครสมาชิก</h2>
+
+  <form (submit)="onSubmit($event)">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Username</mat-label>
+      <input matInput id="username" placeholder="ชื่อผู้ใช้" type="text">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput id="email" placeholder="อีเมล" type="email">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input matInput id="password" placeholder="รหัสผ่าน" type="password">
+    </mat-form-field>
+
+    <div class="file-upload">
+      <label for="profile_image">เลือกรูปภาพ:</label>
+      <input type="file" id="profile_image" accept="image/*" (change)="onFileSelected($event)">
+    </div>
+
+    <div *ngIf="previewUrl" class="preview">
+      <p>รูปตัวอย่าง:</p>
+      <img [src]="previewUrl" width="150" height="150" style="border-radius:8px; border:1px solid #ccc">
+    </div>
+
+    <button mat-raised-button color="primary" type="submit" style="margin-top:10px;">
+      สมัครสมาชิก
+    </button>
+  </form>
+
+  <p [style.color]="messageColor" style="margin-top:10px">{{ message }}</p>
+</mat-card>

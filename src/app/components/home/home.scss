@@ -1,0 +1,25 @@
+.home-container {
+  display: flex;
+  justify-content: center;   // จัด content กลางหน้า
+  padding-top: 100px;        // เว้นระยะจาก header
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.home-card {
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+}
+
+.profile-photo {
+  margin: 20px 0;
+}
+
+.profile-photo img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
