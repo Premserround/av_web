@@ -35,4 +35,9 @@ export class Home implements OnInit {
       this.router.navigate(['/login']);
     }
   }
+  // ✅ ฟังก์ชันออกจากระบบ
+  logout() {
+    localStorage.removeItem('user'); // ลบข้อมูลผู้ใช้
+    this.router.navigate(['/']); // กลับไปหน้า login
+  }
 }
